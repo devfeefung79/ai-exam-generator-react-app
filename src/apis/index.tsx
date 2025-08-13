@@ -30,12 +30,10 @@ export const apiCall = async <T = any,>(
         const data: T = await response.json();
         return data;
     } catch (error) {
-        console.error("API call failed:", error);
         throw error;
     }
 };
 
-// FormData API call function (for file uploads)
 export const apiFormDataCall = async <T = any,>(
     endpoint: string,
     formData: FormData,
@@ -63,12 +61,10 @@ export const apiFormDataCall = async <T = any,>(
         const data: T = await response.json();
         return data;
     } catch (error) {
-        console.error("FormData API call failed:", error);
         throw error;
     }
 };
 
-//  For blob responses (file downloads)
 export const apiBlobCall = async (
     endpoint: string,
     options: ApiOptions = {}
@@ -93,7 +89,6 @@ export const apiBlobCall = async (
             type: blob.type,
         });
     } catch (error) {
-        console.error("API blob call failed:", error);
         throw error;
     }
 };

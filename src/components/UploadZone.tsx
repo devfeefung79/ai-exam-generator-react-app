@@ -38,7 +38,6 @@ const UploadZone = ({ onFileUpload, uploadedFile }: UploadZoneProps) => {
 
     const handleFileSelect = useCallback(
         (e: React.ChangeEvent<HTMLInputElement>) => {
-            console.log("File selected:", e.target.files);
             const files = e.target.files;
             if (files && files.length > 0) {
                 const file = files[0];
@@ -54,7 +53,6 @@ const UploadZone = ({ onFileUpload, uploadedFile }: UploadZoneProps) => {
         const validTypes = [
             "application/pdf",
             "text/plain",
-            "application/msword",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         ];
         return validTypes.includes(file.type);
@@ -114,7 +112,7 @@ const UploadZone = ({ onFileUpload, uploadedFile }: UploadZoneProps) => {
                     Drop your exam guide here
                 </p>
                 <p className='text-sm text-gray-500 mt-1'>
-                    Supports PDF, DOC, DOCX, and TXT files
+                    Supports PDF, DOCX, and TXT files
                 </p>
                 <label className='mt-4 inline-flex items-center px-4 py-2 border-1 border-violet-200 text-violet-400 hover:text-violet-500 bg-violet-50 hover:bg-violet-200 rounded-md cursor-pointer transition-colors'>
                     <Upload className='h-4 w-4 mr-2' />

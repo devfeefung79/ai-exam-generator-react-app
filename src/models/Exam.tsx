@@ -1,4 +1,3 @@
-// Define the types for the exam request and response
 interface ExamApiRequest {
     num_questions: number;
     difficulty: string;
